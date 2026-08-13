@@ -331,13 +331,3 @@ curl http://localhost:3000/api/orders
 
 ---
 
-## ❓ Preguntas Frecuentes para Sustentación / Exposición
-
-### Q1: ¿Por qué separar `get-product-by-id` y `list-products` si ambos leen productos?
-> **Respuesta:** Aunque ambos consultan la misma entidad, representan **casos de uso distintos**. En VSA, `list-products` puede evolucionar mañana agregando paginación, filtros complejos y ordenamiento, mientras que `get-product-by-id` se mantiene simple y liviano. Separarlos garantiza que los cambios en uno nunca rompan el otro.
-
-### Q2: ¿Vertical Slice Architecture tolera la duplicación de código?
-> **Respuesta:** Sí. VSA adopta la premisa *"Duplicación es más barata que la abstracción equivocada"*. Si dos slices tienen una pequeña función auxiliar idéntica, es preferible duplicar esas 3 líneas de código a crear una dependencia rígida compartida que luego dificulte modificar uno de los slices.
-
-### Q3: ¿Cuál es la mayor ventaja de VSA frente a Clean Architecture convencional?
-> **Respuesta:** La velocidad de desarrollo y mantenimiento. En Clean Architecture, para agregar un campo simple a un formulario tienes que tocar la Entidad, el DTO, la Interfaz del Repositorio, la Implementación del Repositorio, el Caso de Uso y el Controlador (6 archivos en 6 carpetas distintas). En VSA solo abres la carpeta del slice correspondiente y modificas el código en un solo lugar.
