@@ -1,0 +1,14 @@
+{
+  "name": "tienda-vertical-slice-architecture",
+  "version": "1.0.0",
+  "description": "Backend CRUD de Tienda Online demostrando Vertical Slice Architecture (VSA)",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
